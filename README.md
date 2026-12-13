@@ -79,7 +79,9 @@
 ```text
 .
 ├── public/
-│   └── color.png                 # Studio icon / favicon
+│   ├── _redirects                # Netlify SPA routing fallback
+│   ├── color.png                 # Studio icon / favicon
+│   └── robots.txt                # Search crawler rules
 ├── src/
 │   ├── components/
 │   │   ├── TopBar.tsx            # Desktop navigation + centered Mobile Menu modal
@@ -97,8 +99,12 @@
 │   ├── App.tsx                   # Main studio layout, shortcuts & state management
 │   ├── index.css                 # Tailwind CSS v4 theme, typography & motion tokens
 │   └── main.tsx                  # React entry point
+├── .gitignore
+├── .nvmrc                        # Node.js 20 LTS version pin
 ├── index.html
+├── netlify.toml                  # Netlify build, headers & SPA redirects
 ├── package.json
+├── vercel.json                   # Vercel build, headers & SPA rewrites
 └── vite.config.ts
 ```
 
@@ -107,7 +113,7 @@
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** `18+` and **npm** (or **Bun**)
+- **Node.js** `18.18+` (Node `20 LTS` recommended via `.nvmrc`) and **npm** (or **Bun**)
 
 ### Installation & Local Development
 
@@ -124,9 +130,31 @@ npm run dev
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Starts the Vite development server on port `3000` |
-| `npm run build` | Type-checks with TypeScript and builds the production bundle |
+| `npm run build` | Type-checks with TypeScript and builds the production bundle into `dist/` |
 | `npm run lint` | Runs ESLint across the codebase |
 | `npm run preview` | Previews the production build locally |
+
+---
+
+## Deployment (Vercel & Netlify)
+
+This project is pre-configured for zero-config deployment on both **Vercel** and **Netlify** (`vercel.json`, `netlify.toml`, `public/_redirects`, and `.nvmrc` are already included).
+
+### Deploy on Vercel
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository at [vercel.com/new](https://vercel.com/new) — `vercel.json` automatically sets:
+   - **Framework**: `Vite`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Click **Deploy** (or deploy from CLI via `npx vercel --prod`).
+
+### Deploy on Netlify
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository at [app.netlify.com](https://app.netlify.com/) — `netlify.toml` automatically sets:
+   - **Build Command**: `npm run build`
+   - **Publish Directory**: `dist`
+   - **Node Version**: `20`
+3. Click **Deploy site** (or run `npm run build` and drag-and-drop the `dist/` folder into Netlify Drop, or run `npx netlify-cli deploy --prod`).
 
 ---
 
