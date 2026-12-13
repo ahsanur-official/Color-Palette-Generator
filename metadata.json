@@ -1,0 +1,5 @@
+{
+  "name": "Chroma Studio",
+  "description": "A modern color palette, gradient, and color-mixing studio with harmony generation, WCAG contrast checking, colorblindness simulation, and multi-format export.",
+  "requestFramePermissions": []
+}
