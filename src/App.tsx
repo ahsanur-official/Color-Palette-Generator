@@ -22,7 +22,7 @@ import type {
 } from './types/palette';
 
 const SAVED_STORAGE_KEY = 'chroma-studio-saved-palettes-v1';
-const THEME_STORAGE_KEY = 'chroma-studio-theme';
+const THEME_STORAGE_KEY = 'chroma-studio-theme-v2';
 
 function loadSavedPalettes(): SavedPalette[] {
   try {
@@ -43,7 +43,7 @@ function getInitialDarkTheme(): boolean {
   } catch {
     // ignore
   }
-  return true;
+  return false;
 }
 
 const INITIAL_FLAGSHIP_PALETTE: PaletteItem[] = [
@@ -388,8 +388,6 @@ export default function App() {
                 onGenerate={() => regenerate()}
                 genPulse={genPulse}
                 onSavePalette={handleSavePalette}
-                isDarkTheme={isDarkTheme}
-                onToggleTheme={() => setIsDarkTheme((prev) => !prev)}
               />
 
               <PaletteStage

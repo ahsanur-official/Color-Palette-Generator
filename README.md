@@ -18,7 +18,7 @@
 
 ## Overview
 
-**Chroma Studio** is a fast, responsive web application built for UI/UX designers and frontend developers to generate, refine, inspect, and export color systems effortlessly. Built on a live palette-reactive **Midnight Ocean Dark** and **Crisp Pearl Light** dual-theme canvas, your generated colors always stay the focal point.
+**Chroma Studio** is a fast, responsive web application built for UI/UX designers and frontend developers to generate, refine, inspect, and export color systems effortlessly. Built on a live palette-reactive **Crisp Pearl Light** (default) and **Midnight Ocean Dark** dual-theme canvas, your generated colors always stay the focal point.
 
 ---
 

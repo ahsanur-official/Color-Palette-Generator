@@ -4,12 +4,10 @@ import {
   ChevronDown,
   Eye,
   Minus,
-  Moon,
   Plus,
   Redo2,
   RefreshCw,
   SlidersHorizontal,
-  Sun,
   Undo2,
 } from 'lucide-react';
 import type {
@@ -44,8 +42,6 @@ interface GeneratorToolbarProps {
   onGenerate: () => void;
   genPulse: number;
   onSavePalette: () => void;
-  isDarkTheme: boolean;
-  onToggleTheme: () => void;
 }
 
 const MODE_OPTIONS: ReadonlyArray<{ id: GeneratorMode; label: string }> = [
@@ -97,8 +93,6 @@ export function GeneratorToolbar({
   onGenerate,
   genPulse,
   onSavePalette,
-  isDarkTheme,
-  onToggleTheme,
 }: GeneratorToolbarProps) {
   const [mobileOptionsOpen, setMobileOptionsOpen] = useState(false);
   const isGradientMode = mode === 'gradient' || mode === 'dark-gradient';
@@ -174,17 +168,6 @@ export function GeneratorToolbar({
               >
                 <Bookmark className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Save</span>
-              </button>
-
-              {/* Desktop Theme Switch (mobile theme switch lives cleanly inside mobile drawer) */}
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                title={isDarkTheme ? 'Switch to light studio' : 'Switch to dark studio'}
-                aria-label={isDarkTheme ? 'Switch to light studio' : 'Switch to dark studio'}
-                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 md:inline-flex dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
-              >
-                {isDarkTheme ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
 
               {/* Mobile Collapsible Options Toggle */}
