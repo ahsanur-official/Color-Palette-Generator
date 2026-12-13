@@ -388,6 +388,8 @@ export default function App() {
                 onGenerate={() => regenerate()}
                 genPulse={genPulse}
                 onSavePalette={handleSavePalette}
+                isDarkTheme={isDarkTheme}
+                onToggleTheme={() => setIsDarkTheme((prev) => !prev)}
               />
 
               <PaletteStage
@@ -451,6 +453,16 @@ export default function App() {
             </a>
           </p>
           <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setIsDarkTheme((prev) => !prev)}
+              className="font-medium text-slate-600 transition-colors duration-200 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+            >
+              {isDarkTheme ? 'Light Mode' : 'Dark Mode'}
+            </button>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+              ·
+            </span>
             <button
               type="button"
               onClick={() => setActiveTab('tutorial')}

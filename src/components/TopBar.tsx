@@ -252,22 +252,8 @@ export function TopBar({
             })}
           </nav>
 
-          {/* Zone 3: Theme Toggle, Primary Export Action & Mobile Menu Trigger */}
+          {/* Zone 3: Primary Export Action & Mobile Menu Trigger */}
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              title={isDarkTheme ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label={isDarkTheme ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-all duration-150 hover:bg-slate-100 hover:text-slate-950 active:scale-95 dark:border-slate-700/80 dark:bg-[#0E1729] dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
-            >
-              {isDarkTheme ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4 text-sky-600" />
-              )}
-            </button>
-
             <button
               type="button"
               onClick={onOpenExport}
